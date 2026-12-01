@@ -1,0 +1,271 @@
+:root {
+    --bg: #F8D3DC;
+    --card: #FFFAFC;
+    --ink: #4A0028;
+    --shadow: #5A0030;
+    --btn-bg: #4A0028;
+    --btn-fg: #FFFFFF;
+    --flash: #fff;
+    --pixel: "Pixelify Sans", "Press Start 2P", ui-monospace, Menlo, monospace;
+    --body: "Nunito", ui-rounded, system-ui, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url("sakura.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--body);
+    display: flex;
+    flex-direction: column;
+}
+
+.stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 32px);
+    padding: clamp(24px, 6vw, 64px) 20px 8px;
+    text-align: center;
+}
+
+.polaroid {
+    margin: 0;
+    width: min(100%, 560px);
+    background: var(--card);
+    padding: clamp(12px, 3vw, 22px) clamp(12px, 3vw, 22px) 0;
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--shadow);
+    transform: rotate(-2deg);
+}
+
+.photo {
+    background: #fff;
+    border: 3px solid var(--ink);
+    padding: clamp(10px, 2vw, 18px) clamp(14px, 4vw, 32px);
+    overflow: hidden;
+    animation: develop 2.6s steps(8, end) both;
+}
+
+.photo h1 {
+    margin: 0;
+    line-height: 0
+}
+
+.photo img {
+    width: 100%;
+    height: clamp(215px, 35vw, 250px);
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    image-rendering: pixelated;
+    transform: scale(1.35);
+    animation: appear 2.6s steps(8, end) both;
+}
+
+.polaroid figcaption {
+    font-family: var(--pixel);
+    font-weight: 500;
+    font-size: clamp(18px, 3.4vw, 24px);
+    color: #4A0028;
+    padding: clamp(10px, 2vw, 16px) 0;
+}
+
+@keyframes develop {
+    from {
+        background: #3B0B28
+    }
+
+    to {
+        background: #fff
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        filter: brightness(3) saturate(0)
+    }
+
+    to {
+        opacity: 1;
+        filter: none
+    }
+}
+
+.tagline {
+    margin: 0;
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: clamp(28px, 6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: .01em;
+    max-width: 18ch;
+}
+
+.sub {
+    margin: -8px 0 0;
+    font-weight: 600;
+    font-size: clamp(16px, 2.4vw, 19px);
+    line-height: 1.5;
+    max-width: 44ch
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 4px
+}
+
+.btn {
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 3px solid var(--ink);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 5px 5px 0 var(--shadow);
+    transition: transform .08s, box-shadow .08s;
+}
+
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--shadow)
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--shadow)
+}
+
+.btn:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 4px
+}
+
+footer {
+    padding: 6px 20px 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px
+}
+
+.flash {
+    position: fixed;
+    inset: 0;
+    background: var(--flash);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50
+}
+
+.flash.go {
+    animation: flash .45s ease-out
+}
+
+@keyframes flash {
+    0% {
+        opacity: .95
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .photo,
+    .photo img,
+    .flash.go {
+        animation: none
+    }
+
+    .btn {
+        transition: none
+    }
+}
+
+.petals {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0
+}
+
+.petal {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    height: calc(var(--s)*1.15);
+    background: var(--c);
+    border-radius: 90% 10% 90% 10%;
+    filter: blur(var(--b));
+    opacity: var(--o);
+    animation: fall var(--d) linear var(--dl) infinite;
+    will-change: transform;
+}
+
+@keyframes fall {
+    from {
+        transform: translate3d(0, -14vh, 0) rotate(0deg)
+    }
+
+    50% {
+        transform: translate3d(calc(var(--dx)*.5 + var(--sw)), 50vh, 0) rotate(calc(var(--r)*.5))
+    }
+
+    to {
+        transform: translate3d(var(--dx), 114vh, 0) rotate(var(--r))
+    }
+}
+
+/* matte film-grain layer (sits behind the content) */
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .28;
+    mix-blend-mode: multiply;
+    background-size: 200px 200px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .02 0 0 0 0 .16 1.6 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stage,
+footer {
+    position: relative;
+    z-index: 1
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .petal {
+        animation: none;
+        transform: translateY(var(--y)) rotate(var(--r))
+    }
+}

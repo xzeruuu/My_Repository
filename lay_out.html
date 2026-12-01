@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Choose Layout | SnapKkura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="frontpage/style.css">
+    <link rel="stylesheet" href="layout.css">
+</head>
+
+<body>
+    <div class="petals" aria-hidden="true"></div>
+    <main class="stage lay">
+        <section class="panel" aria-label="Choose layout">
+            <header class="bar">
+                <a class="btn sm" href="frontpage/open_page.html">Back</a>
+                <h1 class="title">Choose Layout</h1>
+                <span></span>
+            </header>
+            <div class="wrap">
+                <button class="arrow left" id="prev" type="button" aria-label="Previous layout">&#8249;</button>
+                <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Photo layouts"></div>
+                <button class="arrow right" id="next" type="button" aria-label="Next layout">&#8250;</button>
+            </div>
+            <div class="bottom">
+                <div class="info">
+                    <p class="name" id="name" aria-live="polite"></p>
+                    <div class="dots" id="dots" aria-hidden="true"></div>
+                </div>
+                <a class="btn sm" id="go" href="camera.html" data-flash>Next</a>
+            </div>
+        </section>
+    </main>
+    <footer>&copy; 2026 SnapKkura</footer>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <script src="layout.js"></script>
+</body>
+
+</html>
